@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin - Agregar Producto</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #2b2b2b;
+      border: none;
+      color: white;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Agregar Producto</h2>
+
+    <a href="productos.html">📦 Ver lista de productos</a><br><br>
+
+    <form id="form" enctype="multipart/form-data">
+      <input type="text" name="nombre" placeholder="Nombre" required>
+
+      <textarea name="descripcion" placeholder="Descripción" rows="3"></textarea>
+
+      <input type="number" name="precio" placeholder="Precio" step="0.01" required>
+
+      <input type="number" name="stock" placeholder="Stock" required>
+
+      <input type="file" name="imagen" accept="image/*" required>
+
+      <button>Agregar Producto</button>
+    </form>
+  </div>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = new FormData(e.target);
+
+  const res = await fetch("/api/productos", { method: "POST", body: data });
+
+  if (res.ok) {
+    alert("Producto agregado correctamente");
+    e.target.reset();
+  } else {
+    alert("Error al agregar producto");
+  }
+});
+</script>
+
+</body>
+</html>

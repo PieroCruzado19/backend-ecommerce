@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Producto</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #2b2b2b;
+      border: none;
+      color: white;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #0275d8;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    img {
+      width: 120px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Editar Producto</h2>
+
+  <a href="productos.html">⬅ Volver a Productos</a>
+  <br><br>
+
+  <!-- PREVIEW -->
+  <img id="preview" />
+
+  <form id="form" enctype="multipart/form-data">
+    <input type="text" name="nombre" id="nombre" required>
+    <textarea name="descripcion" id="descripcion" rows="3"></textarea>
+    <input type="number" name="precio" id="precio" step="0.01" required>
+    <input type="number" name="stock" id="stock" required>
+    <input type="file" name="imagen" accept="image/*">
+
+    <button>Guardar Cambios</button>
+  </form>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+// Cargar datos del producto
+async function cargarProducto() {
+  const res = await fetch("/api/productos/" + id);
+  const p = await res.json();
+
+  document.getElementById("nombre").value = p.nombre;
+  document.getElementById("descripcion").value = p.descripcion;
+  document.getElementById("precio").value = p.precio;
+  document.getElementById("stock").value = p.stock;
+
+  document.getElementById("preview").src = p.imagen;
+}
+
+cargarProducto();
+
+// Guardar cambios
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = new FormData(e.target);
+
+  const res = await fetch("/api/productos/" + id, {
+    method: "PUT",
+    body: data
+  });
+
+  if (res.ok) {
+    alert("Producto actualizado");
+    window.location.href = "productos.html";
+  } else {
+    alert("Error al actualizar");
+  }
+});
+</script>
+
+</body>
+</html>
